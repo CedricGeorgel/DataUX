@@ -68,6 +68,11 @@ aside,.win,.res-btn,.pop,.views{-webkit-backdrop-filter:none!important;backdrop-
   color:var(--z-text);font-size:12px;font-weight:500;transition:background .15s,border-color .15s}
 .chip:hover,:where(aside,.win,.fiche) .chip:not(.main):not(.on):hover{background:var(--z-surface);border-color:var(--z-dim)!important;color:var(--z-ink)}
 .chip[aria-pressed="true"]{background:var(--z-ink);border-color:var(--z-ink)!important;color:#000}
+/* Menu Filtres de la carte : graph.css fonce le fond des puces, on garde « active = pleine claire » */
+.bar:not(.inline) .pop .chip[aria-pressed="true"]{background:var(--z-ink);color:#000}
+.bar:not(.inline) .pop .chip[aria-pressed="true"]:hover{background:#E4E4E7}
+.bar:not(.inline) .pop .chip[aria-pressed="false"]{background:transparent;border-color:var(--z-line)!important}
+.top .fwrap .pop{left:auto;right:0;background:var(--z-paper);border:1px solid var(--z-line-strong);border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.6)}
 
 /* 7. Étiquettes : rectangle du DS */
 .tag{background:transparent;border:1px solid var(--z-line-strong)!important;color:var(--z-text);font-size:12px;font-weight:500;
