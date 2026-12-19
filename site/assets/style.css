@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DA de DataUX (19/12/2026) : ADN Movie × DS « DataUX outil pro ».
+   style.css — DA de DataUX (19/12/2026) : ADN Movie × DS « DataUX outil pro ».
    Chargée APRÈS les autres feuilles : elle ne fait que remplacer.
 
    - d'ADN Movie : fond noir, grands titres Inter 900 en capitales, surtitre
@@ -228,6 +228,12 @@ body:not(.embed) .top .views{position:static}
   .split .rs-mw{top:0;right:calc(var(--mw,40%) - 4px);display:none}
   .split .rs-mh{left:0;right:0;bottom:calc(var(--mh,34%) - 4px);height:9px;cursor:row-resize}
   .split .rs-mh::after{left:0;right:0;top:3px;height:2px}
+  /* Petite poignée au milieu du bord : pastille à 3 points, rouge au survol */
+  .rs::before{content:"";position:absolute;z-index:1;border-radius:999px;border:1px solid var(--z-line-strong);
+    background:radial-gradient(circle,var(--z-dim) 0 1px,transparent 1.5px) center/100% 6px repeat-y var(--z-surface);transition:border-color .15s,background-color .15s}
+  .rs-fw::before,.rs-lw::before,.rs-cw::before,.rs-mw::before{top:50%;left:50%;width:7px;height:26px;transform:translate(-50%,-50%)}
+  .split .rs-mh::before{top:50%;left:50%;width:26px;height:7px;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--z-dim) 0 1px,transparent 1.5px) center/6px 100% repeat-x var(--z-surface)}
+  .rs:hover::before,.rs:focus-visible::before,body.resizing .rs:active::before{border-color:var(--red-hi);background-color:#2a1215}
   body.resizing{cursor:col-resize;user-select:none}
   body.resizing iframe{pointer-events:none}
 }
