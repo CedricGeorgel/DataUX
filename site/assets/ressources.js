@@ -39,6 +39,13 @@ function init(G) {
         if (n) { const l = document.createElement("a"); l.href = "fiches.html#" + n.anchor; l.textContent = b.textContent; b.replaceWith(l); } else b.replaceWith(...b.childNodes); }); };
     U.loadFiche(r.id).then(fill).catch(e => { if (!e || e.name !== "AbortError") fill(null); });
   }
+
+  // Colonnes redimensionnables : familles, liste (fiche ouverte), carte isolée
+  const W = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : { width: 0, height: 0 }; };
+  U.poignee(document.querySelector(".rs-fw"), "fw", { measure: () => W(".lay .jump").width, min: 140, max: 420 });
+  U.poignee(document.querySelector(".rs-lw"), "lw", { measure: () => W("#list").width, min: 220, max: 900 });
+  U.poignee(document.querySelector(".rs-mw"), "mw", { measure: () => W(".split .map").width, min: 200, max: 1200, sign: -1 });
+  U.poignee(document.querySelector(".rs-mh"), "mh", { measure: () => W(".split .map").height, min: 120, max: 900, axis: "y", sign: -1 });
   route(); mark();
 }
 })();

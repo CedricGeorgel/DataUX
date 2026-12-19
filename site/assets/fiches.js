@@ -67,6 +67,13 @@ function init(G) {
       if (n) x.onclick = e => { e.preventDefault(); v.go("#" + n.anchor); }; else x.replaceWith(...x.childNodes); });
     f.querySelectorAll("[data-person]").forEach(x => x.onclick = () => v.go("#contributeur-" + x.dataset.person));
   }
+
+  // Colonnes redimensionnables : familles, liste (fiche ouverte), carte isolée
+  const W = s => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : { width: 0, height: 0 }; };
+  U.poignee(document.querySelector(".rs-fw"), "fw", { measure: () => W(".lay .jump").width, min: 140, max: 420 });
+  U.poignee(document.querySelector(".rs-lw"), "lw", { measure: () => W("#list").width, min: 220, max: 900 });
+  U.poignee(document.querySelector(".rs-mw"), "mw", { measure: () => W(".split .map").width, min: 200, max: 1200, sign: -1 });
+  U.poignee(document.querySelector(".rs-mh"), "mh", { measure: () => W(".split .map").height, min: 120, max: 900, axis: "y", sign: -1 });
   route(); mark();
 }
 })();

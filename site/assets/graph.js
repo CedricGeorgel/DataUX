@@ -107,7 +107,7 @@ function init(G) {
   // ---------- Barre de filtres (page complète)
   // Mobile : le panneau et la fiche deviennent des feuilles en bas d'écran
   const MOB = () => FULL && innerWidth <= 760;
-  const sideW = () => !FULL || document.body.classList.contains("nopanel") || innerWidth <= 760 ? 0 : 400; // colonne de droite de 400 px
+  const sideW = () => !FULL || document.body.classList.contains("nopanel") || innerWidth <= 760 ? 0 : (document.querySelector(".col") || {}).offsetWidth || 400; // colonne de droite (redimensionnable)
   const topH = FULL ? 112 : 20;
   // Zone libre de l'écran : sans la barre, le panneau et la fenêtre de fiche
   function viewArea() {
@@ -691,6 +691,9 @@ function init(G) {
     if (p0) state.person = p0; else if (d0) state.focus = d0;
     if (p0 || d0) G.nodes.forEach(n => { n.x = 0; n.y = 0; }); }
   update(); renderPanel(); fitBar();
+  // Colonne de droite redimensionnable : la carte se recadre au relâché
+  if (FULL && window.DataUX.poignee) window.DataUX.poignee(document.querySelector(".rs-cw"), "cw",
+    { measure: () => document.querySelector(".col").offsetWidth, min: 300, max: 900, sign: -1, onEnd: () => dispatchEvent(new Event("resize")) });
   // Boutons de zoom en bas à gauche de la carte
   if (FULL && $("zin")) {
     $("zin").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.4);

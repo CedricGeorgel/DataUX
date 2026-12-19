@@ -196,5 +196,31 @@ function loadGraph() {
   return net.then(keep);
 }
 
-window.DataUX = { resActs, resHTML, esc, fold, slug, byName, formUrl, store, SHAPE, sw, data, grille, vue, SKEL, propsHTML, bodyHTML, ficheHTML, personHTML, relues, loadFiche, loadGraph };
+
+// ---------- Colonnes redimensionnables (19/12/2026) : une poignée posée sur un bord règle une variable CSS
+// (--fw, --lw, --mw, --mh, --cw). Glisser, flèches du clavier, double clic = largeur par défaut. Gardée en localStorage.
+function poignee(el, name, { measure, min = 120, max = 1200, axis = "x", sign = 1, onEnd } = {}) {
+  if (!el) return;
+  const root = document.documentElement, key = "dataux-col-" + name;
+  const apply = v => { if (v) root.style.setProperty("--" + name, v + "px"); else root.style.removeProperty("--" + name); };
+  apply(store.get(key));
+  el.setAttribute("role", "separator"); el.setAttribute("aria-orientation", axis === "x" ? "vertical" : "horizontal");
+  el.tabIndex = 0; el.title = "Glisser pour redimensionner · double clic : taille par défaut";
+  const set = v => { v = Math.round(Math.min(max, Math.max(min, v))); apply(v); store.set(key, v); };
+  const end = () => { if (onEnd) onEnd(); };
+  el.addEventListener("pointerdown", e => {
+    if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId);
+    const p0 = axis === "x" ? e.clientX : e.clientY, v0 = measure();
+    document.body.classList.add("resizing");
+    const mv = ev => set(v0 + sign * ((axis === "x" ? ev.clientX : ev.clientY) - p0));
+    const up = () => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+      document.body.classList.remove("resizing"); end(); };
+    el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  });
+  el.addEventListener("dblclick", () => { apply(null); store.set(key, null); end(); });
+  el.addEventListener("keydown", e => { const d = { ArrowLeft: -16, ArrowUp: -16, ArrowRight: 16, ArrowDown: 16 }[e.key];
+    if (d) { e.preventDefault(); set(measure() + sign * d); end(); } });
+}
+
+window.DataUX = { resActs, resHTML, esc, fold, slug, byName, formUrl, store, SHAPE, sw, data, grille, vue, SKEL, propsHTML, bodyHTML, ficheHTML, personHTML, relues, loadFiche, loadGraph, poignee };
 })();

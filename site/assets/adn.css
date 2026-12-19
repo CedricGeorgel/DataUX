@@ -147,10 +147,10 @@ body:not(.embed) .top .views{position:static}
   /* --- Carte */
   .top .bar{position:static;flex:1;min-width:0;flex-wrap:nowrap}
   .top .bar .search{width:min(420px,32vw)}
-  .top ~ #graph{top:52px;right:400px;
+  .top ~ #graph{top:52px;right:var(--cw,400px);
     background-color:var(--z-bg);background-image:radial-gradient(#1F1F24 1px,transparent 1px);background-size:24px 24px}
   .chev{display:none!important}
-  .col{position:fixed;top:52px;right:0;bottom:0;width:400px;display:flex;flex-direction:column;background:var(--z-paper);border-left:1px solid var(--z-line);z-index:4}
+  .col{position:fixed;top:52px;right:0;bottom:0;width:var(--cw,400px);display:flex;flex-direction:column;background:var(--z-paper);border-left:1px solid var(--z-line);z-index:4}
   .col .fiche-win{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;
     min-width:0;max-width:none;min-height:0;max-height:60%;flex:none;resize:none;border:0;border-radius:0;border-bottom:1px solid var(--z-line);box-shadow:none!important;background:var(--z-paper)}
   .col .fiche-win.empty{display:none}
@@ -163,11 +163,11 @@ body:not(.embed) .top .views{position:static}
   .zoomctl button{height:32px;min-width:32px;padding:0 10px;border:0;border-right:1px solid var(--z-line);background:transparent;color:var(--z-text);font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
   .zoomctl button:last-child{border-right:0;font-size:12px}
   .zoomctl button:hover{background:var(--z-surface);color:var(--z-ink)}
-  .khint{position:fixed;right:416px;bottom:20px;margin:0;font:400 11px/16px var(--mono);color:var(--z-dim);z-index:2;pointer-events:none}
+  .khint{position:fixed;right:calc(var(--cw,400px) + 16px);bottom:20px;margin:0;font:400 11px/16px var(--mono);color:var(--z-dim);z-index:2;pointer-events:none}
 
   /* --- Liste et Ressources */
   body:has(.lay){padding-top:52px}
-  .lay{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 52px)}
+  .lay{display:grid;grid-template-columns:var(--fw,220px) minmax(0,1fr);min-height:calc(100vh - 52px)}
   .lay .jump{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;
     margin:0;padding:16px 12px;background:transparent;border-right:1px solid var(--z-line)}
   .lay .jump::before{content:attr(aria-label);margin:0 8px 8px;font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--z-dim)}
@@ -195,13 +195,10 @@ body:not(.embed) .top .views{position:static}
   body.split-on{overflow:auto}
   body.split-on #list[hidden]{display:block}
   body.split-on #list .fh[hidden]{display:flex}
-  /* Le panneau prend plus de la moitié de la largeur ; les familles restent à gauche, la liste se resserre (noms seuls) */
-  :root{--pw:clamp(520px,56vw,1000px)}
-  body.split-on .lay{margin-right:var(--pw)}
-  body.split-on .lay .jump{width:200px}
-  body.split-on .lay{grid-template-columns:200px minmax(0,1fr)}
+  /* Fiche ouverte : familles (--fw) et liste resserrée (--lw) à gauche, le panneau prend le reste */
+  body.split-on .lay{grid-template-columns:var(--fw,220px) var(--lw,340px) minmax(0,1fr)}
   body.split-on .cm{display:none}
-  .split{inset:52px 0 0 auto;width:var(--pw);grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 34%;border-left:1px solid var(--z-line);z-index:5}
+  .split{inset:52px 0 0 calc(var(--fw,220px) + var(--lw,340px));width:auto;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) var(--mh,34%);border-left:1px solid var(--z-line);z-index:5}
   .split .fiche{border-right:0;border-bottom:1px solid var(--z-line);padding:28px clamp(24px,4vw,56px) 40px}
   .split .fiche .body{font-size:15px;line-height:1.65;max-width:72ch}
   .split .fiche h1{font-size:32px}
@@ -209,9 +206,34 @@ body:not(.embed) .top .views{position:static}
   .split.solo .fiche{padding:28px clamp(24px,4vw,56px) 56px;border-bottom:0}
   /* Écran large : fiche et carte isolée côte à côte */
   @media (min-width:1500px){
-    .split:not(.solo){grid-template-columns:minmax(0,1fr) 40%;grid-template-rows:1fr}
+    .split:not(.solo){grid-template-columns:minmax(0,1fr) var(--mw,40%);grid-template-rows:1fr}
     .split:not(.solo) .fiche{border-bottom:0;border-right:1px solid var(--z-line)}
   }
+}
+
+/* Poignées de redimensionnement des colonnes (8 px, trait rouge au survol) */
+.rs{display:none}
+@media (min-width:761px){
+  .rs{display:block;position:fixed;z-index:9;touch-action:none}
+  .rs::after{content:"";position:absolute;background:var(--red-hi);opacity:0;transition:opacity .15s}
+  .rs:hover::after,.rs:focus-visible::after,body.resizing .rs:active::after{opacity:1}
+  .rs:focus-visible{outline:none}
+  .rs-fw,.rs-lw,.rs-cw,.rs-mw{top:52px;bottom:0;width:9px;cursor:col-resize}
+  .rs-fw::after,.rs-lw::after,.rs-cw::after,.rs-mw::after{top:0;bottom:0;left:3px;width:2px}
+  .rs-fw{left:calc(var(--fw,220px) - 5px)}
+  .rs-lw{left:calc(var(--fw,220px) + var(--lw,340px) - 5px);display:none}
+  body.split-on .rs-lw{display:block}
+  .rs-cw{right:calc(var(--cw,400px) - 4px)}
+  .split .rs{position:absolute}
+  .split .rs-mw{top:0;right:calc(var(--mw,40%) - 4px);display:none}
+  .split .rs-mh{left:0;right:0;bottom:calc(var(--mh,34%) - 4px);height:9px;cursor:row-resize}
+  .split .rs-mh::after{left:0;right:0;top:3px;height:2px}
+  body.resizing{cursor:col-resize;user-select:none}
+  body.resizing iframe{pointer-events:none}
+}
+@media (min-width:1500px){
+  .split .rs-mw{display:block}
+  .split .rs-mh{display:none}
 }
 
 /* Téléphone : on garde la mise en page mobile du site, en sombre */
