@@ -13,7 +13,7 @@ function formUrl(base, params) { const u = new URL(base); for (const [k, v] of O
 // ---------- Thème choisi sur la carte (clair ou sombre) ; sans choix, le réglage de l'appareil
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-const t0 = store.get("reseau-theme"); if (t0 === "light" || t0 === "dark") document.documentElement.dataset.theme = t0;
+document.documentElement.dataset.theme = "dark"; // DA sombre (19/12/2026) : toujours sombre, interrupteur masqué
 
 // ---------- Forme de chaque base (en plus de sa couleur) et pastille
 const SHAPE = { biais: "circle", glossaire: "square", kpi: "diamond", loi: "triangle", methode: "hexagon", framework: "pentagon", acteur: "tridown", biblio: "book" };

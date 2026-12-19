@@ -332,6 +332,15 @@ try {
           else if (!person.formation && /formation|[ée]cole|[ée]tudes/i.test(pname)) person.formation = plain(pr.rich_text);
           else texts.push(richHtml(pr.rich_text));
         }
+        // Métier en relation (base « Métiers du design ») : on lit le nom des pages liées
+        if (pr.type === "relation" && !person.job && /job|m[ée]tier|poste|fonction/i.test(pname) && (pr.relation || []).length) {
+          const names = [];
+          for (const rel of pr.relation.slice(0, 3)) {
+            try { const pg = await notion("GET", `/pages/${rel.id}`); const tt = Object.values(pg.properties || {}).find(p => p.type === "title"); if (tt && plain(tt.title)) names.push(plain(tt.title)); }
+            catch (e) { console.warn("Métier illisible (base Métiers du design partagée avec l'intégration ?) :", e.message); }
+          }
+          person.job = names.join(", ");
+        }
         if ((pr.type === "select" || pr.type === "multi_select" || pr.type === "status")) person.tags.push(...propText(pr).split(", ").filter(Boolean));
         if (pr.type === "url" && pr.url) {
           const u = /^[a-z]+:/i.test(pr.url) ? pr.url : "https://" + pr.url.replace(/^\/+/, "");

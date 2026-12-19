@@ -1,0 +1,232 @@
+/* ==========================================================================
+   DA de DataUX (19/12/2026) : ADN Movie × DS « DataUX outil pro ».
+   Chargée APRÈS les autres feuilles : elle ne fait que remplacer.
+
+   - d'ADN Movie : fond noir, grands titres Inter 900 en capitales, surtitre
+     mono « Projet : DataUX », boutons en capitales espacées, puces en pilule ;
+   - du DS « outil pro » : neutres zinc, un seul accent, plat (filets, ni flou
+     ni ombre), dense (13 px), rayons 4 / 6 / 999, commutateur de vues,
+     sélection = fond gris + filet accent à gauche, libellés mono, focus 2 px ;
+   - demandé : couleurs plus saturées, accent rouge (ex-bleu).
+   ========================================================================== */
+
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
+
+/* 1. Jetons. Un seul thème, sombre. */
+:root,[data-theme],[data-theme="light"],[data-theme="dark"]{
+  --z-bg:#060607; --z-paper:#0F0F11; --z-surface:#18181B; --z-line:#26262B;
+  --z-line-strong:#3F3F46; --z-dim:#A1A1AA; --z-text:#D4D4D8; --z-ink:#FAFAFA;
+  --red:#E5252F; --red-hi:#FF4D57;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+
+  --ink:var(--z-ink); --paper:var(--z-paper); --surface:var(--z-bg);
+  --line:var(--z-line); --line-strong:var(--z-line-strong); --text-muted:var(--z-dim);
+  --accent:var(--red-hi); --accent-soft:#FF8A8F;
+  --conf:var(--red-hi);
+  --ctl-sh:none;
+  --glass:var(--z-paper); --glass-strong:var(--z-paper);
+  --glass-hi:var(--z-line); --glass-sh:0 0 0 0 transparent; --glass-blur:none;
+  color-scheme:dark;
+}
+
+/* 2. Fond noir, léger reflet rouge en haut (le dégradé d'ADN) */
+html{background:var(--z-bg)}
+html body{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:13px;color:var(--z-text);
+  background:radial-gradient(circle at 50% 0%,#1a0a0d 0%,var(--z-bg) 60%) no-repeat fixed var(--z-bg)}
+.screen{background:radial-gradient(circle at 50% 0%,#1a0a0d 0%,var(--z-bg) 60%) var(--z-bg)}
+::selection{background:var(--red);color:#fff}
+:focus-visible,:where(a,button,input,.node,.card):focus-visible{outline:2px solid var(--red-hi);outline-offset:2px}
+
+/* Panneaux plats : filet 1 px, ni flou ni ombre */
+aside,.win,.res-btn,.pop,.views{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 0 0 1px var(--z-line)!important}
+
+/* 3. Menu des vues : commutateur du DS (piste grise, case active claire) */
+.views{background:var(--z-surface)!important;border-radius:6px;padding:2px;gap:2px;
+  font:800 11px/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.views a{height:28px;border-radius:4px;padding:0 14px;color:var(--z-dim)}
+.views a:hover{color:var(--z-ink)}
+.views a[aria-current="page"]{background:var(--z-ink);color:#000}
+
+/* 4. Recherche : champ du DS */
+.search,.bar input{height:32px;border-radius:4px!important;padding:0 10px!important;background:var(--z-paper);
+  border:1px solid var(--z-line-strong)!important;color:var(--z-ink);font-size:13px}
+.search::placeholder,.bar input::placeholder{color:var(--z-dim)}
+.search:focus,.bar input:focus{outline:2px solid var(--red-hi);outline-offset:2px}
+
+/* 5. Boutons : gabarit du DS, capitales d'ADN. Un seul bouton plein par zone : rouge. */
+.btn{height:32px;padding:0 12px;border-radius:4px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  background:var(--z-paper);border:1px solid var(--z-line-strong);color:var(--z-ink);transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--z-surface);border-color:var(--z-dim);color:var(--z-ink)}
+.btn.main,.btn.on,.btn.main:hover,.btn.on:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover,.btn.on:hover{background:#F23842}
+:where(aside,.win,.fiche) :is(.btn,.chip):not(.main):not(.on){background:var(--z-paper);border:1px solid var(--z-line-strong)}
+:where(aside,.win,.fiche) .btn:not(.main):not(.on):hover{background:var(--z-surface);border-color:var(--z-dim);color:var(--z-ink)}
+
+/* 6. Puces : pilules, active = pleine claire */
+.chip{padding:5px 10px;border-radius:999px;background:var(--z-paper);border:1px solid var(--z-line-strong)!important;
+  color:var(--z-text);font-size:12px;font-weight:500;transition:background .15s,border-color .15s}
+.chip:hover,:where(aside,.win,.fiche) .chip:not(.main):not(.on):hover{background:var(--z-surface);border-color:var(--z-dim)!important;color:var(--z-ink)}
+.chip[aria-pressed="true"]{background:var(--z-ink);border-color:var(--z-ink)!important;color:#000}
+
+/* 7. Étiquettes : rectangle du DS */
+.tag{background:transparent;border:1px solid var(--z-line-strong)!important;color:var(--z-text);font-size:12px;font-weight:500;
+  padding:1px 8px;border-radius:4px;text-transform:none;letter-spacing:0}
+
+/* 8. Liens : accent rouge */
+.lnk{color:var(--z-ink);border-bottom-color:var(--z-line-strong)}
+.lnk:hover{color:var(--red-hi);border-bottom-color:var(--red-hi)}
+.back{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--z-dim)}
+.back:hover{color:var(--red-hi)}
+.wbody a,.fiche .body a,.screen a{color:var(--red-hi)}
+
+/* 9. Intertitres et libellés : mono du DS */
+aside h3,.pop h4,.wbody .contrib h4,.fiche h4,.contrib h4{font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--z-dim)}
+.wbody .props dt,.fiche .props dt{font:400 11px/16px var(--mono);color:var(--z-dim);padding-top:2px}
+.wbody .props,.fiche .props,.wbody hr,.contrib,.wbody .contrib,.pfiches{border-color:var(--z-line)!important}
+
+/* 10. Panneau et fenêtres : plats, rayon 6 */
+aside,.win,.res-btn,.pop{border-radius:6px}
+.screen .box{background:var(--z-paper);border:1px solid var(--z-line)!important;border-radius:6px}
+.screen input{background:var(--z-paper);border:1px solid var(--z-line-strong)!important;border-radius:4px}
+aside h1{font-size:22px;font-weight:900;letter-spacing:-.5px;text-transform:uppercase;line-height:1.05;color:var(--z-ink)}
+aside h2{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.stat div b{font-size:26px;font-weight:900;letter-spacing:-1px;color:var(--z-ink)}
+.stat div{font:400 11px/16px var(--mono);color:var(--z-dim)}
+.whead .wt{font-weight:800;color:var(--z-ink)}
+.res-btn .wt{font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.res-btn:hover{box-shadow:inset 0 0 0 1px var(--z-dim)!important}
+.ib:hover{background:var(--z-surface);color:var(--z-ink)}
+.wbody .callout,.wbody pre,.wbody code{background:var(--z-surface)}
+.wbody blockquote{border-left-color:var(--red-hi)}
+.wbody td,.wbody th{border-color:var(--z-line)}
+.skel{background:var(--z-surface)}
+
+.theme{display:none!important}
+
+/* 11. Carte (D3). Survol en blanc : le rouge reste aux confusions. */
+.node text{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#E4E4E7}
+.edge{stroke:#71717A;stroke-opacity:.3}
+.edge.on{stroke:var(--z-ink);stroke-opacity:.8}
+.hl .mk-o{stroke:var(--z-ink)}
+.person .pav{stroke:var(--red-hi)}
+.iso .heart text{font-weight:900;text-transform:uppercase;letter-spacing:-.5px}
+
+/* 12. Fiche ouverte (liste et ressources) et contributeurs */
+.fiche{background:var(--z-paper)}
+.fiche h1{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.15;margin:6px 0 16px;color:var(--z-ink)}
+.fiche .body{color:var(--z-text)}
+.fiche h5{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--z-ink)}
+.fiche img{border-color:var(--z-line)}
+.pcard{background:var(--z-paper);border-color:var(--z-line);border-radius:6px}
+.pphoto.ini{background:var(--z-surface);color:var(--red-hi)}
+.pname,.fiche .pname{font-weight:900;letter-spacing:-.3px}
+.split{background:var(--z-bg)}
+*{scrollbar-width:thin;scrollbar-color:#2A2A30 transparent}
+.wiso{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;border:1px solid var(--z-line-strong)!important;background:var(--z-paper);border-radius:4px}
+.wiso[aria-pressed="true"]{background:var(--z-ink);color:#000;border-color:var(--z-ink)!important}
+.wbody h3{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--z-ink)}
+
+/* ==========================================================================
+   13. Mise en page du DS « outil pro » (écrans Carte et Liste du design)
+   Barre du haut sur toute la largeur ; Carte = carte à gauche, colonne fiche
+   à droite ; Liste = familles à gauche, lignes au centre, fiche à droite.
+   ========================================================================== */
+
+/* Barre du haut : nom, vues, recherche */
+.top{display:flex;align-items:center;gap:16px;padding:0 16px;height:52px;background:var(--z-paper);border-bottom:1px solid var(--z-line);z-index:7}
+.brand{font:900 15px/24px Inter,system-ui,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--z-ink);white-space:nowrap}
+body:not(.embed) .top .views{position:static}
+.top .q{flex:0 1 420px;min-width:0}
+.top .q .search{width:100%}
+.n{margin:0;font:400 11px/16px var(--mono);color:var(--z-dim)}
+
+@media (min-width:761px){
+  .top{position:fixed;top:0;left:0;right:0}
+
+  /* --- Carte */
+  .top .bar{position:static;flex:1;min-width:0;flex-wrap:nowrap}
+  .top .bar .search{width:min(420px,32vw)}
+  .top ~ #graph{top:52px;right:400px;
+    background-color:var(--z-bg);background-image:radial-gradient(#1F1F24 1px,transparent 1px);background-size:24px 24px}
+  .chev{display:none!important}
+  .col{position:fixed;top:52px;right:0;bottom:0;width:400px;display:flex;flex-direction:column;background:var(--z-paper);border-left:1px solid var(--z-line);z-index:4}
+  .col .fiche-win{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;
+    min-width:0;max-width:none;min-height:0;max-height:60%;flex:none;resize:none;border:0;border-radius:0;border-bottom:1px solid var(--z-line);box-shadow:none!important;background:var(--z-paper)}
+  .col .fiche-win.empty{display:none}
+  .col .fiche-win .whead{cursor:pointer}
+  .col .fiche-win .wbody{min-height:0;overflow:auto}
+  .col aside{position:static;flex:1 1 auto;min-height:0;width:auto;border:0;border-radius:0;box-shadow:none!important;display:flex!important}
+  .legend-win{left:16px!important;top:68px!important;right:auto!important;bottom:auto!important;width:210px;border-radius:6px}
+  .legend-win .whead{cursor:default}
+  .zoomctl{position:fixed;left:16px;bottom:16px;z-index:4;display:flex;background:var(--z-paper);border:1px solid var(--z-line-strong);border-radius:4px;overflow:hidden}
+  .zoomctl button{height:32px;min-width:32px;padding:0 10px;border:0;border-right:1px solid var(--z-line);background:transparent;color:var(--z-text);font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+  .zoomctl button:last-child{border-right:0;font-size:12px}
+  .zoomctl button:hover{background:var(--z-surface);color:var(--z-ink)}
+  .khint{position:fixed;right:416px;bottom:20px;margin:0;font:400 11px/16px var(--mono);color:var(--z-dim);z-index:2;pointer-events:none}
+
+  /* --- Liste et Ressources */
+  body:has(.lay){padding-top:52px}
+  .lay{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 52px)}
+  .lay .jump{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;
+    margin:0;padding:16px 12px;background:transparent;border-right:1px solid var(--z-line)}
+  .lay .jump::before{content:attr(aria-label);margin:0 8px 8px;font:500 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--z-dim)}
+  .lay .jump .chip{height:28px;padding:0 8px;border:0!important;border-radius:4px;background:transparent;justify-content:flex-start;font-size:13px;color:var(--z-text)}
+  .lay .jump .chip:hover{background:var(--z-surface)!important;color:var(--z-ink)}
+  #list .fh{position:sticky;top:52px;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--z-bg);border-bottom:1px solid var(--z-line)}
+  #list .fh h1{margin:0;font:800 13px/24px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--z-ink)}
+  .grid{padding:0 0 60px}
+  .fam{margin:0;scroll-margin-top:104px}
+  .fam h2{margin:0;padding:20px 16px 8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--z-ink);border-bottom:1px solid var(--z-line)}
+  .fam h2 .fc-n{font:400 11px var(--mono);color:var(--z-dim)}
+
+  /* Lignes de 36 px : pastille, nom, catégorie à droite */
+  .cards{display:flex;flex-direction:column;gap:0}
+  .card{flex-direction:row;align-items:center;gap:12px;min-height:36px;padding:8px 16px;background:transparent;border:0;border-bottom:1px solid #141417;border-radius:0;transition:background .12s}
+  .card::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--c)}
+  .card:hover{background:var(--z-surface);border-color:#141417;box-shadow:none}
+  .card[aria-current]{background:var(--z-surface);box-shadow:inset 2px 0 0 var(--red-hi)}
+  .card[aria-current] .cn{font-weight:700}
+  .cn{flex:0 1 320px;min-width:0;font-size:13px;font-weight:500;line-height:20px;color:var(--z-ink)}
+  .cm{flex:1 1 auto;min-width:0;margin:0;text-align:right;font-size:12px;color:var(--z-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .res-page .card{min-height:36px}
+
+  /* Fiche ouverte : colonne de droite, la liste reste visible */
+  body.split-on{overflow:auto}
+  body.split-on #list[hidden]{display:block}
+  body.split-on #list .fh[hidden]{display:flex}
+  /* Le panneau prend plus de la moitié de la largeur ; les familles restent à gauche, la liste se resserre (noms seuls) */
+  :root{--pw:clamp(520px,56vw,1000px)}
+  body.split-on .lay{margin-right:var(--pw)}
+  body.split-on .lay .jump{width:200px}
+  body.split-on .lay{grid-template-columns:200px minmax(0,1fr)}
+  body.split-on .cm{display:none}
+  .split{inset:52px 0 0 auto;width:var(--pw);grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 34%;border-left:1px solid var(--z-line);z-index:5}
+  .split .fiche{border-right:0;border-bottom:1px solid var(--z-line);padding:28px clamp(24px,4vw,56px) 40px}
+  .split .fiche .body{font-size:15px;line-height:1.65;max-width:72ch}
+  .split .fiche h1{font-size:32px}
+  .split.solo:not([hidden]){display:block}
+  .split.solo .fiche{padding:28px clamp(24px,4vw,56px) 56px;border-bottom:0}
+  /* Écran large : fiche et carte isolée côte à côte */
+  @media (min-width:1500px){
+    .split:not(.solo){grid-template-columns:minmax(0,1fr) 40%;grid-template-rows:1fr}
+    .split:not(.solo) .fiche{border-bottom:0;border-right:1px solid var(--z-line)}
+  }
+}
+
+/* Téléphone : on garde la mise en page mobile du site, en sombre */
+@media (max-width:760px){
+  .top:has(.bar){display:contents}
+  .top:has(.bar) .brand{display:none}
+  .col{display:contents}
+  .zoomctl,.khint{display:none}
+  .top{position:sticky;top:0;flex-wrap:wrap;height:auto;padding:8px;gap:8px}
+  .top .q{flex:1 1 100%}
+  .lay .jump{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:6px;padding:10px 8px;background:var(--z-bg);z-index:3}
+  #list .fh{display:flex;align-items:baseline;gap:10px;padding:12px 8px 4px}
+  #list .fh h1{margin:0;font-size:22px;font-weight:900;text-transform:uppercase}
+  .grid{padding:0 8px 40px}
+  .cards{grid-template-columns:1fr 1fr}
+  .card{background:var(--z-paper);border:1px solid var(--z-line);border-radius:6px;padding:10px 12px}
+  .fiche{border-right:0;border-bottom:1px solid var(--z-line)}
+}

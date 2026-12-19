@@ -21,6 +21,10 @@ function init(G) {
   // ---------- Ressource ouverte en pleine page
   const v = U.vue({ grid: $("list"), head: document.querySelector(".fh"), split: $("split"), title: "Ressources · DataUX", cardFor: grid.cardFor, route });
   const f = $("fiche");
+  // La ligne de la fiche ouverte reste marquée dans la liste
+  const mark = () => grid.cards.forEach(c => c.toggleAttribute("aria-current", !!v.current && c.dataset.key === String(v.current).replace(/^p:/, "")));
+  new MutationObserver(mark).observe($("fiche"), { childList: true });
+  new MutationObserver(mark).observe($("split"), { attributes: true, attributeFilter: ["hidden"] });
   function route() { let a = ""; try { a = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (byAnchor.has(a)) open(a); else v.close(); }
   function open(a) {
     const r = byAnchor.get(a); v.show(a, r.name);
@@ -35,6 +39,6 @@ function init(G) {
         if (n) { const l = document.createElement("a"); l.href = "fiches.html#" + n.anchor; l.textContent = b.textContent; b.replaceWith(l); } else b.replaceWith(...b.childNodes); }); };
     U.loadFiche(r.id).then(fill).catch(e => { if (!e || e.name !== "AbortError") fill(null); });
   }
-  route();
+  route(); mark();
 }
 })();

@@ -31,6 +31,10 @@ function init(G) {
     if (e.origin !== location.origin || e.source !== map.contentWindow || !e.data || e.data.dataux !== "fiche") return;
     const n = byId.get(e.data.id); if (n && n.id !== v.current) { history.pushState(null, "", "#" + n.anchor); open(n.id, true); }
   });
+  // La ligne de la fiche ouverte reste marquée dans la liste
+  const mark = () => grid.cards.forEach(c => c.toggleAttribute("aria-current", !!v.current && c.dataset.key === String(v.current).replace(/^p:/, "")));
+  new MutationObserver(mark).observe($("fiche"), { childList: true });
+  new MutationObserver(mark).observe($("split"), { attributes: true, attributeFilter: ["hidden"] });
   function route() {
     const m = /^#contributeur-([\w-]+)$/.exec(location.hash);
     if (m && people.has(m[1])) return openPerson(m[1]);
@@ -63,6 +67,6 @@ function init(G) {
       if (n) x.onclick = e => { e.preventDefault(); v.go("#" + n.anchor); }; else x.replaceWith(...x.childNodes); });
     f.querySelectorAll("[data-person]").forEach(x => x.onclick = () => v.go("#contributeur-" + x.dataset.person));
   }
-  route();
+  route(); mark();
 }
 })();

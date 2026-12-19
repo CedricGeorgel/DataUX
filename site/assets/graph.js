@@ -107,11 +107,11 @@ function init(G) {
   // ---------- Barre de filtres (page complète)
   // Mobile : le panneau et la fiche deviennent des feuilles en bas d'écran
   const MOB = () => FULL && innerWidth <= 760;
-  const sideW = () => !FULL || document.body.classList.contains("nopanel") || innerWidth <= 760 ? 0 : 360;
+  const sideW = () => !FULL || document.body.classList.contains("nopanel") || innerWidth <= 760 ? 0 : 400; // colonne de droite de 400 px
   const topH = FULL ? 112 : 20;
   // Zone libre de l'écran : sans la barre, le panneau et la fenêtre de fiche
   function viewArea() {
-    let x0 = 0, x1 = innerWidth - sideW(), y0 = topH, y1 = innerHeight;
+    let x0 = 0, x1 = innerWidth - sideW(), y0 = FULL && innerWidth > 760 ? 64 : topH, y1 = innerHeight;
     if (MOB()) { const b = document.body.classList, w = $("win");
       const sheet = b.contains("hasfiche") ? (w.classList.contains("collapsed") ? w.offsetHeight : innerHeight * .62) : (b.contains("nopanel") ? $("panel").offsetHeight : innerHeight * .6);
       y1 = innerHeight - sheet - 8; }
@@ -131,7 +131,7 @@ function init(G) {
     const closePop = () => { pop.classList.remove("open"); bar.classList.remove("popopen"); filterBtn.setAttribute("aria-expanded", "false"); };
     filterBtn.onclick = e => { e.stopPropagation(); const o = pop.classList.toggle("open"); bar.classList.toggle("popopen", o); filterBtn.setAttribute("aria-expanded", o); };
     // Filtres en ligne dans la barre quand ils tiennent sur une ligne, sinon dans le menu « Filtres »
-    fitBar = () => { closePop(); if (MOB()) return bar.classList.remove("inline"); bar.classList.add("inline"); if (bar.offsetHeight > 48) bar.classList.remove("inline"); };
+    fitBar = () => { closePop(); if (MOB() || document.querySelector(".top")) return bar.classList.remove("inline"); bar.classList.add("inline"); if (bar.offsetHeight > 48) bar.classList.remove("inline"); };
     document.addEventListener("click", e => { if (pop.classList.contains("open") && !pop.contains(e.target) && !filterBtn.contains(e.target)) closePop(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("open")) { closePop(); filterBtn.focus(); } });
     const panelBtn = $("panelBtn");
@@ -691,6 +691,12 @@ function init(G) {
     if (p0) state.person = p0; else if (d0) state.focus = d0;
     if (p0 || d0) G.nodes.forEach(n => { n.x = 0; n.y = 0; }); }
   update(); renderPanel(); fitBar();
+  // Boutons de zoom en bas à gauche de la carte
+  if (FULL && $("zin")) {
+    $("zin").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.4);
+    $("zout").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.4);
+    $("zall").onclick = () => { if (state.focus) select(null); fitNodes(visNodes, 1.2, 400); };
+  }
   if (document.fonts) document.fonts.ready.then(() => fitBar());
   sim.stop();
   if (!cached && !LOCK) { for (let i = 0; i < 450; i++) sim.tick();
