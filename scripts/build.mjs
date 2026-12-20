@@ -373,7 +373,9 @@ try {
 
 const pages = new Map(), nodes = new Map(), rels = [], contrib = new Map();
 for (const b of BASES) {
-  const r = await readBase(b, pages, contrib);
+  let r;
+  try { r = await readBase(b, pages, contrib); }
+  catch (e) { if (!b.optional) throw e; console.warn(`Base « ${b.label} » ignorée :`, e.message); continue; }
   for (const x of r.nodes) nodes.set(x.id, x);
   rels.push(...r.rels);
 }
@@ -388,7 +390,7 @@ const { comm, comms, stats } = communities(list, E);
 list.forEach(x => { x.comm = comm[x.id] ?? -1; });
 const graph = {
   generated: new Date().toISOString(),
-  bases: BASES.map(b => ({ key: b.key, label: b.label, one: b.one, color: b.color, count: list.filter(x => x.type === b.key).length })),
+  bases: BASES.map(b => ({ key: b.key, label: b.label, one: b.one, color: b.color, count: list.filter(x => x.type === b.key).length })).filter(b => b.count || !BASES.find(x => x.key === b.key).optional),
   nodes: list, edges: E, conf: [...conf.values()], comms, stats,
   // Seuls des liens https sont acceptés pour les formulaires
   forms: Object.fromEntries(Object.entries(FORMULAIRES).filter(([, u]) => /^https:\/\/[^\s"'<>]+$/.test(u || ""))),

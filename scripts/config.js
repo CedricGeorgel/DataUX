@@ -15,6 +15,8 @@ export const BASES = [
   { key: "acteur",    one: "Acteur du design", label: "Acteurs du design",    color: "#FF4FA3", cat: "Domaine",   database: "73b24e6a41648284bf6c81e0d26f0c23", source: "f2024e6a-4164-827f-abd5-07651fd7c236" },
   { key: "glossaire", one: "Terme du glossaire", label: "Glossaire design",     color: "#1FC8D4", cat: "Famille",   database: "6c524e6a41648347a935010750ce7cd8", source: "f9824e6a-4164-83c0-a6f5-07a65828948d" },
   { key: "biblio",    one: "Ouvrage", label: "Bibliographie design", color: "#A1A1AA", cat: "Thème",     database: "6f224e6a416483aba69001fcbe8e1a3f", source: "c6224e6a-4164-82d4-90cb-8722db5f9687" },
+  // optional : si la base est illisible (pas partagée avec l'intégration), le build continue sans elle
+  { key: "metier",    one: "Métier du design", label: "Métiers du design", color: "#B8E62E", cat: "", optional: true, database: "41c24e6a416480b4b267e7b287f1df96", source: "41c24e6a-4164-80c2-93af-000bc6543422" },
 ];
 
 // Relation qui relie deux notions qu'on confond : dessinée à part, ne forme pas les groupes.

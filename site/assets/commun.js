@@ -16,7 +16,7 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 document.documentElement.dataset.theme = "dark"; // DA sombre (19/12/2026) : toujours sombre, interrupteur masqué
 
 // ---------- Forme de chaque base (en plus de sa couleur) et pastille
-const SHAPE = { biais: "circle", glossaire: "square", kpi: "diamond", loi: "triangle", methode: "hexagon", framework: "pentagon", acteur: "tridown", biblio: "book" };
+const SHAPE = { biais: "circle", glossaire: "square", kpi: "diamond", loi: "triangle", methode: "hexagon", framework: "pentagon", acteur: "tridown", biblio: "book", metier: "star" };
 const sw = (type, color) => `<span class="sw" data-s="${SHAPE[type] || "circle"}" style="background:${color}" aria-hidden="true"></span>`;
 
 // ---------- Données de la carte, préparées une fois : bases, degrés, adresses lisibles (#persona)

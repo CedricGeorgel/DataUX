@@ -48,4 +48,5 @@ ul.links li .sw{width:8px;height:8px;transform:translateY(-1px)}
 .sw[data-s="tridown"],.dot[data-s="tridown"]{clip-path:polygon(0 8%,100% 8%,50% 96%);transform:scale(1.1)}
 .sw[data-s="hexagon"],.dot[data-s="hexagon"]{clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%);transform:scale(1.08)}
 .sw[data-s="pentagon"],.dot[data-s="pentagon"]{clip-path:polygon(50% 0,100% 38%,81% 98%,19% 98%,0 38%);transform:scale(1.08)}
+.sw[data-s="star"],.dot[data-s="star"]{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transform:scale(1.2)}
 .sw[data-s="book"],.dot[data-s="book"]{clip-path:inset(0 17% round 1.5px)}

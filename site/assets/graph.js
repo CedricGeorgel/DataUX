@@ -96,6 +96,7 @@ function init(G) {
     if (s === "tridown") { const h = r * 1.15; return `M0,${h}L${h * 1.05},${-h * .8}L${-h * 1.05},${-h * .8}Z`; }
     if (s === "hexagon") return poly(6, r * 1.07, 0);
     if (s === "pentagon") return poly(5, r * 1.1, -90);
+    if (s === "star") { const R = r * 1.3, q = R * .5; return "M" + Array.from({ length: 10 }, (_, i) => { const a = (-90 + 36 * i) * Math.PI / 180, d = i % 2 ? q : R; return (d * Math.cos(a)).toFixed(2) + "," + (d * Math.sin(a)).toFixed(2); }).join("L") + "Z"; }
     if (s === "book") { const w = r * .76, h = r * 1.04; return `M${-w},${-h}H${w}V${h}H${-w}Z`; }
     return `M${-r},0A${r},${r} 0 1,0 ${r},0A${r},${r} 0 1,0 ${-r},0Z`;
   }
