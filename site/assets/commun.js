@@ -52,9 +52,17 @@ function data(G) {
 function grille(el, groups, noun, jump) {
   if (jump) {
     jump.innerHTML = groups.filter(g => g.items.length).map(g => `<button type="button" class="chip" data-g="${esc(g.key)}">${g.title}</button>`).join("");
+    // Téléphone : la barre de puces se colle sous l'en-tête (--th = sa hauteur), sinon l'en-tête la recouvre
+    const head = document.querySelector(".top"), fixe = x => x && /sticky|fixed/.test(getComputedStyle(x).position);
+    const haut = () => document.documentElement.style.setProperty("--th", (fixe(head) ? head.offsetHeight : 0) + "px");
+    haut(); addEventListener("resize", haut);
     jump.addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return;
-      const sec = el.querySelector(`.fam[data-g="${CSS.escape(b.dataset.g)}"]`);
-      if (sec) sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
+      const sec = el.querySelector(`.fam[data-g="${CSS.escape(b.dataset.g)}"]`); if (!sec) return;
+      // Décalage = barres collées en haut (en-tête, puces quand elles forment une barre), pour que le titre reste visible
+      let off = fixe(head) ? head.getBoundingClientRect().bottom : 0;
+      if (fixe(jump) && jump.offsetHeight < innerHeight / 2) off = Math.max(off, jump.getBoundingClientRect().bottom);
+      const doux = !matchMedia("(prefers-reduced-motion: reduce), (max-width:760px)").matches;
+      scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + scrollY - off - 8), behavior: doux ? "smooth" : "auto" }); });
   }
   el.innerHTML = groups.filter(g => g.items.length).map(g => `<section class="fam" data-g="${esc(g.key)}"><h2>${g.title} <span class="fc-n">${g.items.length}</span></h2><div class="cards">${g.items.map(it =>
     `<a class="card" href="#${esc(it.anchor)}" data-key="${esc(it.key)}" data-k="${esc(fold(it.search || it.name))}" style="--c:${it.color}">

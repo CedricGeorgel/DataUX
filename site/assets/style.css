@@ -255,7 +255,8 @@ body:not(.embed) .top .views{position:static}
   .zoomctl,.khint{display:none}
   .top{position:sticky;top:0;flex-wrap:wrap;height:auto;padding:8px;gap:8px}
   .top .q{flex:1 1 100%}
-  .lay .jump{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:6px;padding:10px 8px;background:var(--z-bg);z-index:3}
+  .lay .jump{position:sticky;top:var(--th,0);display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:10px 8px;background:var(--z-bg);z-index:3}
+  .lay .jump .chip{flex:none}
   #list .fh{display:flex;align-items:baseline;gap:10px;padding:12px 8px 4px}
   #list .fh h1{margin:0;font-size:22px;font-weight:900;text-transform:uppercase}
   .grid{padding:0 8px 40px}
